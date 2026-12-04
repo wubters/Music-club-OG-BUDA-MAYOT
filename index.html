@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MUSIC CLUB</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Asul:wght@400;700&family=Cactus+Classical+Serif&family=Cherry+Cream+Soda&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: 'Cactus Classical Serif', serif;
+        font-weight: 400;
+        font-style: normal;
+        background: #020202;
+        color: white;
+        transition: 0.4s;
+      }
+
+      /* ШАПКА */
+
+      header {
+        padding: 30px 8%;
+        background: #0d2818;
+        border-bottom: 1px solid #058c42;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: 0.4s;
+      }
+
+      .logo {
+        font-size: 28px;
+        font-weight: bold;
+        color: #16db65;
+        letter-spacing: 3px;
+      }
+
+      header p {
+        color: #b5c9bc;
+        font-size: 14px;
+      }
+
+      /* ГЛАВНЫЙ БЛОК */
+
+      .hero {
+        text-align: center;
+        padding: 100px 20px 80px;
+        background: linear-gradient(135deg, #020202, #0d2818, #04471c);
+        transition: 0.4s;
+      }
+
+      .hero h1 {
+        font-family: 'Asul', serif;
+        font-weight: 700;
+        font-style: normal;
+      }
+
+      .hero h1 span {
+        color: #16db65;
+      }
+
+      .hero p {
+        font-size: 20px;
+        color: #b5c9bc;
+      }
+
+      /* КАРТОЧКИ */
+
+      main {
+        padding: 60px 8%;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 38px;
+        margin-bottom: 45px;
+      }
+
+      .section-title span {
+        color: #16db65;
+      }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+      }
+
+      .card {
+        background: #0d2818;
+        padding: 40px 30px;
+        border-radius: 20px;
+        border: 1px solid #058c42;
+        transition: 0.3s;
+      }
+
+      .card:hover {
+        transform: translateY(-10px);
+        border-color: #16db65;
+        box-shadow: 0 10px 30px #16db6544;
+      }
+
+      .card h3 {
+        font-size: 30px;
+        color: #16db65;
+        margin-bottom: 18px;
+      }
+
+      .card p {
+        color: #c0d0c5;
+        line-height: 1.7;
+        font-size: 16px;
+      }
+
+      /* БЛОКИ С ФОТОГРАФИЯМИ */
+
+      .artist {
+        display: flex;
+        align-items: center;
+        gap: 50px;
+        margin: 100px 0 50px;
+        padding: 35px;
+        background: #0d2818;
+        border-radius: 25px;
+        border: 1px solid #058c42;
+        transition: 0.4s;
+      }
+
+      .artist img {
+        width: 40%;
+        max-width: 400px;
+        height: 430px;
+        object-fit: cover;
+        border-radius: 20px;
+      }
+
+      .artist-info {
+        flex: 1;
+      }
+
+      .artist-info h2 {
+        font-size: 42px;
+        color: #16db65;
+        margin-bottom: 25px;
+      }
+
+      .artist-info p {
+        font-size: 17px;
+        color: #c0d0c5;
+        line-height: 1.9;
+        margin-bottom: 15px;
+      }
+
+      .artist-info h3 {
+        color: #058c42;
+        margin-top: 20px;
+        font-size: 22px;
+      }
+
+      /* ПОДВАЛ */
+
+      footer {
+        background: #0d2818;
+        padding: 40px 20px;
+        text-align: center;
+        border-top: 1px solid #058c42;
+        transition: 0.4s;
+      }
+
+      footer h2 {
+        color: #16db65;
+        margin-bottom: 15px;
+      }
+
+      footer p {
+        color: #b5c9bc;
+        margin-bottom: 10px;
+      }
+
+      footer a {
+        color: #16db65;
+        text-decoration: none;
+      }
+
+      footer a:hover {
+        color: white;
+      }
+
+      /* ДЛЯ ТЕЛЕФОНОВ */
+
+      @media (max-width: 800px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .artist {
+          flex-direction: column;
+        }
+
+        .artist img {
+          width: 100%;
+          height: 350px;
+        }
+
+        .hero h1 {
+          font-size: 42px;
+        }
+
+        header {
+          flex-direction: column;
+          gap: 12px;
+          text-align: center;
+        }
+      }
+
+      /* КНОПКА НАВЕРХ */
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      .top-button {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background: #16db65;
+        color: #020202;
+        padding: 14px 22px;
+        border-radius: 30px;
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: bold;
+        border: 1px solid #058c42;
+        transition: 0.3s;
+        z-index: 1000;
+      }
+
+      .top-button:hover {
+        background: #0d2818;
+        color: #16db65;
+        transform: translateY(-5px);
+      }
+
+      /* ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ */
+
+      .theme-button {
+        position: fixed;
+        top: 20px;
+        right: 25px;
+        width: 45px;
+        height: 45px;
+        background: #16db65;
+        color: #020202;
+        border: 1px solid #058c42;
+        border-radius: 50%;
+        font-size: 23px;
+        cursor: pointer;
+        z-index: 1001;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .theme-button:hover {
+        transform: scale(1.1);
+      }
+
+      /* СВЕТЛАЯ ТЕМА */
+
+      body.light-theme {
+        background: #fff0f6;
+        color: #39213f;
+      }
+
+      body.light-theme header {
+        background: #e8b9d5;
+        border-color: #b65c9a;
+      }
+
+      body.light-theme .logo {
+        color: #873c83;
+      }
+
+      body.light-theme header p {
+        color: #633b65;
+      }
+
+      body.light-theme .hero {
+        background: linear-gradient(135deg, #fff0f6, #e8c5ed, #d6b4e8);
+      }
+
+      body.light-theme .hero h1 span {
+        color: #9b4c9c;
+      }
+
+      body.light-theme .hero p {
+        color: #704878;
+      }
+
+      body.light-theme .section-title span {
+        color: #9b4c9c;
+      }
+
+      body.light-theme .card {
+        background: #e8c5ed;
+        border-color: #b65c9a;
+      }
+
+      body.light-theme .card h3 {
+        color: #873c83;
+      }
+
+      body.light-theme .card p {
+        color: #53365d;
+      }
+
+      body.light-theme .card:hover {
+        border-color: #873c83;
+        box-shadow: 0 10px 30px #b65c9a44;
+      }
+
+      body.light-theme .artist {
+        background: #e8c5ed;
+        border-color: #b65c9a;
+      }
+
+      body.light-theme .artist-info h2 {
+        color: #873c83;
+      }
+
+      body.light-theme .artist-info p {
+        color: #53365d;
+      }
+
+      body.light-theme .artist-info h3 {
+        color: #b65c9a;
+      }
+
+      body.light-theme footer {
+        background: #e8b9d5;
+        border-color: #b65c9a;
+      }
+
+      body.light-theme footer h2 {
+        color: #873c83;
+      }
+
+      body.light-theme footer p {
+        color: #633b65;
+      }
+
+      body.light-theme footer a {
+        color: #873c83;
+      }
+
+      body.light-theme footer a:hover {
+        color: #b65c9a;
+      }
+
+      body.light-theme .top-button {
+        background: #873c83;
+        color: white;
+        border-color: #b65c9a;
+      }
+
+      body.light-theme .top-button:hover {
+        background: #e8b9d5;
+        color: #873c83;
+      }
+
+      body.light-theme .theme-button {
+        background: #873c83;
+        color: white;
+        border-color: #b65c9a;
+      }
+
+      @media (max-width: 500px) {
+        .theme-button {
+          top: 15px;
+          right: 15px;
+        }
+      }
+    </style>
+  </head>
+
+  <body id="top">
+    <!-- ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ -->
+
+    <button
+      class="theme-button"
+      onclick="changeTheme()"
+      id="themeButton"
+      aria-label="Переключить тему"
+    >
+      ☀
+    </button>
+
+    <!-- ШАПКА -->
+
+    <header>
+      <div class="logo">VIBE CLUB</div>
+      <p>Music is more than just sound</p>
+    </header>
+
+    <!-- ГЛАВНЫЙ ЭКРАН -->
+
+    <section class="hero">
+      <h1>WELCOME TO <span>MUSIC CLUB</span></h1>
+      <p>Где музыка, как старый друг</p>
+    </section>
+
+    <!-- МУЗЫКАЛЬНЫЕ ЖАНРЫ -->
+
+    <main>
+      <h2 class="section-title">OUR <span>MUSIC</span></h2>
+
+      <div class="cards">
+        <div class="card">
+          <h3>TRAP</h3>
+          <p>
+            Trap — это музыка, где басы гудят, а бит стучит резко и напористо.
+            Она как-будто кричит про жизнь на улице. Представители жанра TRAP:
+            OG BUDA, FACE, PHARAON, MAYOT.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>LOVE</h3>
+          <p>
+            Love music — музыка о чувствах, отношениях, любви и переживаниях.
+            Она помогает передать эмоции, которые иногда сложно выразить
+            словами, и словно соединяет сердца, даже те которые далеко друг от
+            друга.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>RAP</h3>
+          <p>
+            Rap — это ритм, рифмы и истории. Реперы именно через музыку
+            рассказывают о своей жизни, о своих мыслях и о том что их по
+            настоящему задевает. За счет энергичного бита и хлесткой подачи их
+            слова находят отклик у миллионов слушателей.
+          </p>
+        </div>
+      </div>
+
+      <!-- OG BUDA -->
+
+      <section class="artist">
+        <img
+          src="https://i.pinimg.com/736x/bc/32/d7/bc32d722f45c984fa3878a41e123dcb4.jpg"
+          alt="OG BUDA"
+        />
+
+        <div class="artist-info">
+          <h2>OG BUDA</h2>
+
+          <p>
+            OG Buda — один из известных представителей современной российской
+            рэп-сцены. Его настоящее имя — Григорий Ляхов.
+          </p>
+
+          <p>
+            Артист получил популярность благодаря своему необычному стилю,
+            мелодичному звучанию и запоминающимся трекам. Его музыка сочетает
+            элементы трэпа, хип-хопа и эмо-рэпа.
+          </p>
+
+          <p>
+            OG Buda стал частью новой волны русского хип-хопа и завоевал большую
+            аудиторию слушателей.
+          </p>
+
+          <h3>NEW WAVE OF RUSSIAN RAP</h3>
+        </div>
+      </section>
+
+      <!-- OG BUDA AND MAYOT -->
+
+      <section class="artist">
+        <img
+          src="https://i.pinimg.com/736x/6b/88/98/6b889858eb8e9ffb55c84690cfce3f40.jpg"
+          alt="OG BUDA and MAYOT"
+        />
+
+        <div class="artist-info">
+          <h2>OG BUDA & MAYOT</h2>
+
+          <p>
+            OG Buda и MAYOT — два известных исполнителя современной российской
+            рэп-сцены. Оба артиста связаны с новой волной русского хип-хопа.
+          </p>
+
+          <p>
+            Их творчество сочетает такие жанры, как трэп, рэп и мелодичный
+            хип-хоп. В их песнях можно услышать энергичные биты, интересные
+            рифмы и необычную подачу.
+          </p>
+
+          <p>
+            Музыканты известны не только своими сольными работами, но и
+            совместными треками, которые получили популярность среди поклонников
+            современной рэп-музыки.
+          </p>
+
+          <h3>NEW GENERATION OF HIP-HOP</h3>
+        </div>
+      </section>
+
+      <!-- MUSIC CONCERT -->
+
+      <section class="artist">
+        <img
+          src="https://i.pinimg.com/736x/b8/01/24/b8012493dda8715adea1d91f919a264b.jpg"
+          alt="Большой музыкальный концерт"
+        />
+
+        <div class="artist-info">
+          <h2>MUSIC & FANS</h2>
+
+          <p>
+            Музыка OG Buda собирает многомиллионную аудиторию слушателей. Его
+            треки набирают миллионы прослушиваний на музыкальных платформах.
+          </p>
+
+          <p>
+            Его творчество стало популярным среди молодого поколения. Поклонники
+            слушают его песни, посещают концерты и следят за новыми релизами.
+          </p>
+
+          <p>
+            Для многих людей музыка — это не просто звук, а способ выразить
+            себя, найти единомышленников и получить новые эмоции.
+          </p>
+
+          <h3>MUSIC CONNECTS PEOPLE</h3>
+        </div>
+      </section>
+    </main>
+
+    <!-- ПОДВАЛ -->
+
+    <footer>
+      <h2>MUSIC CLUB</h2>
+
+      <p>Музыка объединяет людей</p>
+
+      <p>Contact us:</p>
+
+      <a href="mailto:musicclub@gmail.com"> musicclub@gmail.com </a>
+
+      <p style="margin-top: 25px">© 2026 VIOLET MUSIC CLUB</p>
+    </footer>
+
+    <!-- КНОПКА НАВЕРХ -->
+
+    <a href="#top" class="top-button">↑ Наверх</a>
+
+    <!-- JAVASCRIPT ДЛЯ ПЕРЕКЛЮЧЕНИЯ ТЕМЫ -->
+
+    <script>
+      function changeTheme() {
+        document.body.classList.toggle('light-theme');
+
+        const button = document.getElementById('themeButton');
+
+        if (document.body.classList.contains('light-theme')) {
+          button.innerHTML = '🌙';
+        } else {
+          button.innerHTML = '☀';
+        }
+      }
+    </script>
+  </body>
+</html>
